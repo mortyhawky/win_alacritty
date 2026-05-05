@@ -1,0 +1,122 @@
+## https://alacritty.org/config-alacritty.html ##
+#
+# On Windows, this config file will be looked for in:
+# %APPDATA%\alacritty\alacritty.toml
+# $env:APPDATA\alacritty\alacritty.toml
+#
+# $env:APPDATA=%APPDATA%="C:\Users\morty\AppData\Roaming"
+#| Concept        | Alacritty     | Tmux           | Neovim      | Vifm        |
+#| -------------- | ------------  | -------------- | ----------- | ----------- |
+#| Enter nav mode | Vi mode       | copy-mode      | Normal mode | Normal mode |
+#| Exit           | Toggle / Esc  | `q` / Esc      | Esc         | Esc         |
+#| Yank           | Copy          | copy-selection | `y`         | `yy`        |
+#| Paste          | Paste         | paste-buffer   | `p`         | `p`         |
+#
+#| Action         | Binding       | Alacritty    | Tmux   | Nvim  | Vifm  |
+#| -------------- | ------------- | --------     | ------ | ----- | ----- |
+#| Enter nav mode | `Shift+Alt+C` | 'Shift+Alt+C | Alt+C  | N.A.  | N.A   |
+#| Exit mode      | `Esc`         | 'Esc'        | Ctrl+C | 'Esc' | 'Esc' |
+#| Visual         | v             | v            | v      | v...  | v     |
+#| Yank           | y             | y            | y      | y...  | yy    |
+#| Paste/Put      | `Ctrl+P` | consistent          |
+
+[[keyboard.bindings]]
+# Disable defaut ToggleViMode Control|Shift|Space
+#mode      = "~AppCursor|~AppKeypad|~Search|~Alt|~Vi"
+mods      = "Control|Shift"
+key       =               "Space"
+chars     =                     "Control|Shift|Space"
+# Outputs the chars/string "Control|Shift|Space" for Debug purposes
+#action   = "None"
+
+# Shift|Alt|C   ToggleViMode
+[[keyboard.bindings]]
+ mods    = "Shift|Alt"
+ key     =     "C"
+#chars   = "Alt|C"
+ action  = "ToggleViMode"
+
+#[[keyboard.bindings]]
+# mode    = "Vi"
+# key     = "V"
+# action  = "Select"
+
+# Vi/Copy Mode Control|Y for Yank/Copy
+[[keyboard.bindings]]
+mode   = "Vi"
+#mods   =    "Control"
+key    =             "Y"
+action =               "Copy"
+
+# Vi/Copy Mode Control|P for Put/Paste
+[[keyboard.bindings]]
+mode = "Vi"
+#mods = "Control"
+key = "P"
+action = "Paste"
+
+[[keyboard.bindings]]
+mods = "Control"
+key = "P"
+action = "Paste"
+
+# Make Esc always exit Vi mode
+[[keyboard.bindings]]
+mode = "Vi"
+key = "Escape"
+action = "ToggleViMode" 
+
+
+#Keep standard copy outside Vi mode
+# Default is usually:
+# Ctrl+Shift+C → Copy
+# Ctrl+Shift+V → Paste
+# Do not override these globally, unless you want to
+# break muscle memory in other apps.
+
+
+#bindings = [
+#    {
+#        key     = "Space",
+#        #mods    = "Control|Shift",
+#        #mode    = "AppCursor|AppKeypad|Search|Alt|Vi",
+#        chars   = "Space"
+#    },
+#
+#    {
+#
+#
+#
+#    }
+#]
+#key = "C"
+#mods = "Alt"
+#chars = "Alt+C to enter copy mode in alacritty"
+
+[[keyboard.bindings]]
+key = "H"
+mods = "Control"
+chars = "¤"
+# vifmrc:
+# nnoremap ¤ :wincmd h
+
+[[keyboard.bindings]]
+key = "J"
+mods = "Control"
+chars = "£"
+# vifmrc:
+# nnoremap € :wincmd j
+
+
+[mouse]
+hide_when_typing = true
+
+[window]
+padding = { x = 10, y = 10 }
+opacity = 0.90
+
+[font]
+size = 13.0
+
+[terminal]
+shell = { program = "pwsh.exe" }

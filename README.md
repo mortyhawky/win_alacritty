@@ -1,0 +1,2 @@
+
+### Windows Alacritty Settings
